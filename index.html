@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>n8n Automated Outreach Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0B1120',    /* Deep Night */
+                            primary: '#3B82F6', /* Electric Blue */
+                            accent: '#F59E0B',  /* Amber/Orange */
+                            cyan: '#06B6D4',    /* Bright Cyan */
+                            surface: '#1E293B', /* Slate */
+                            light: '#F1F5F9'    /* Cloud */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B1120;
+            color: #F1F5F9;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            height: 350px;
+            max-height: 400px;
+            margin: 0 auto;
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .step-connector {
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            width: 2rem;
+            height: 2px;
+            background-color: #3B82F6;
+            transform: translateY(-50%);
+            z-index: 0;
+        }
+        @media (max-width: 768px) {
+            .step-connector {
+                top: 100%;
+                left: 50%;
+                width: 2px;
+                height: 2rem;
+                transform: translateX(-50%);
+            }
+        }
+        .neon-text {
+            text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+    <!-- HEADER -->
+    <header class="relative pt-20 pb-12 px-4 text-center overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-brand-primary/20 to-transparent pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <span class="inline-block py-1 px-3 rounded-full bg-brand-accent/20 text-brand-accent text-sm font-semibold mb-4 tracking-wider uppercase">n8n Workflow Guide</span>
+            <h1 class="text-5xl md:text-7xl font-display font-bold mb-6 leading-tight neon-text">
+                The Automated <br /><span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan to-brand-primary">AI Outreach Engine</span>
+            </h1>
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto font-light">
+                Scale hyper-personalized communication using LinkedIn data, Crunchbase insights, and a dual-agent Gemini AI architecture.
+            </p>
+        </div>
+    </header>
+
+    <!-- SECTION 1: THE BOTTLENECK -->
+    <section class="py-16 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                
+                <!-- Narrative -->
+                <div>
+                    <h2 class="text-3xl font-display font-bold mb-4 text-white border-l-4 border-brand-accent pl-4">The Scalability Problem</h2>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        Traditional manual outreach is a bottleneck. Researching a single lead, analyzing their company news, and crafting a unique hook takes ~15 minutes per email. To scale, businesses often sacrifice personalization for generic templates.
+                    </p>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        <strong>The Solution:</strong> By integrating <strong>n8n</strong> with <strong>Gemini AI</strong>, we can automate the "eyes" (research) and the "brain" (writing) while maintaining quality through a "Judge" agent.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mt-8">
+                        <div class="bg-brand-surface p-4 rounded-lg border border-brand-primary/30">
+                            <div class="text-3xl mb-2">🐢</div>
+                            <div class="text-sm text-gray-400">Manual Capacity</div>
+                            <div class="text-2xl font-bold text-white">~30 / day</div>
+                        </div>
+                        <div class="bg-brand-surface p-4 rounded-lg border border-brand-accent/30 shadow-[0_0_15px_rgba(245,158,11,0.2)]">
+                            <div class="text-3xl mb-2">🚀</div>
+                            <div class="text-sm text-gray-400">Automated Capacity</div>
+                            <div class="text-2xl font-bold text-white">500+ / day</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart: Throughput -->
+                <div class="glass-panel p-6 rounded-xl shadow-2xl">
+                    <h3 class="text-lg font-semibold text-gray-200 mb-4 font-display">Daily Outreach Throughput</h3>
+                    <div class="chart-container">
+                        <canvas id="throughputChart"></canvas>
+                    </div>
+                    <p class="text-xs text-center text-gray-500 mt-4">Comparing manual effort vs. n8n automation flow.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: THE ARCHITECTURE (FLOWCHART) -->
+    <section class="py-16 px-4 bg-brand-surface/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-display font-bold mb-4 text-white">The 5-Stage Architecture</h2>
+                <p class="text-gray-400">A visual breakdown of the autonomous data pipeline.</p>
+            </div>
+
+            <!-- CSS Flowchart Container -->
+            <div class="relative grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-4 p-4">
+                
+                <!-- Node 1 -->
+                <div class="relative group">
+                    <div class="glass-panel p-6 rounded-lg h-full flex flex-col items-center text-center hover:border-brand-primary transition-colors duration-300 z-10 relative">
+                        <div class="w-12 h-12 rounded-full bg-green-500/20 text-green-400 flex items-center justify-center text-2xl mb-4 font-bold">1</div>
+                        <h4 class="font-bold text-white mb-2">Trigger</h4>
+                        <p class="text-xs text-gray-400">Google Sheets Watcher detects new rows.</p>
+                    </div>
+                    <!-- Connector -->
+                    <div class="step-connector"></div>
+                </div>
+
+                <!-- Node 2 -->
+                <div class="relative group">
+                    <div class="glass-panel p-6 rounded-lg h-full flex flex-col items-center text-center hover:border-brand-primary transition-colors duration-300 z-10 relative">
+                        <div class="w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center text-2xl mb-4 font-bold">2</div>
+                        <h4 class="font-bold text-white mb-2">Enrichment</h4>
+                        <p class="text-xs text-gray-400">Scrape LinkedIn & Crunchbase via API.</p>
+                    </div>
+                    <!-- Connector -->
+                    <div class="step-connector"></div>
+                </div>
+
+                <!-- Node 3 -->
+                <div class="relative group">
+                    <div class="glass-panel p-6 rounded-lg h-full flex flex-col items-center text-center hover:border-brand-primary transition-colors duration-300 z-10 relative border-brand-accent/50">
+                        <div class="w-12 h-12 rounded-full bg-brand-accent/20 text-brand-accent flex items-center justify-center text-2xl mb-4 font-bold">3</div>
+                        <h4 class="font-bold text-white mb-2">Writer Agent</h4>
+                        <p class="text-xs text-gray-400">Gemini drafts email using gathered context.</p>
+                    </div>
+                    <!-- Connector -->
+                    <div class="step-connector"></div>
+                </div>
+
+                <!-- Node 4 -->
+                <div class="relative group">
+                    <div class="glass-panel p-6 rounded-lg h-full flex flex-col items-center text-center hover:border-brand-primary transition-colors duration-300 z-10 relative border-brand-accent/50">
+                        <div class="w-12 h-12 rounded-full bg-brand-accent/20 text-brand-accent flex items-center justify-center text-2xl mb-4 font-bold">4</div>
+                        <h4 class="font-bold text-white mb-2">Judge Agent</h4>
+                        <p class="text-xs text-gray-400">Gemini critiques tone, length & relevance.</p>
+                    </div>
+                    <!-- Connector -->
+                    <div class="step-connector"></div>
+                </div>
+
+                <!-- Node 5 -->
+                <div class="relative group">
+                    <div class="glass-panel p-6 rounded-lg h-full flex flex-col items-center text-center hover:border-brand-primary transition-colors duration-300 z-10 relative">
+                        <div class="w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 flex items-center justify-center text-2xl mb-4 font-bold">5</div>
+                        <h4 class="font-bold text-white mb-2">Routing</h4>
+                        <p class="text-xs text-gray-400">If Approved: Save Draft. If Rejected: Log Critique.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: THE INTELLIGENCE ENGINE (DEEP DIVE) -->
+    <section class="py-16 px-4">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
+            
+            <!-- Agent Logic -->
+            <div>
+                <h2 class="text-3xl font-display font-bold mb-6 text-white">The Dual-Agent System</h2>
+                <p class="text-gray-300 mb-8">
+                    Single-prompt automation often leads to hallucinations or robotic output. We split the task into two distinct personas: a <strong>Writer</strong> and a <strong>Judge</strong>.
+                </p>
+
+                <div class="space-y-6">
+                    <!-- Writer Card -->
+                    <div class="bg-brand-surface border-l-4 border-brand-primary p-6 rounded-r-lg">
+                        <h3 class="text-xl font-bold text-brand-primary mb-2">🤖 Agent A: The Writer</h3>
+                        <p class="text-sm text-gray-400 mb-2"><strong>Role:</strong> SDR / Copywriter</p>
+                        <div class="bg-black/30 p-3 rounded text-xs font-mono text-green-400">
+                            > Input: Bio + News<br>
+                            > Task: Write < 100 words.<br>
+                            > Hook: Mention {{Crunchbase_News}}.<br>
+                            > Output: Draft Subject + Body.
+                        </div>
+                    </div>
+
+                    <!-- Judge Card -->
+                    <div class="bg-brand-surface border-l-4 border-brand-accent p-6 rounded-r-lg">
+                        <h3 class="text-xl font-bold text-brand-accent mb-2">⚖️ Agent B: The Judge</h3>
+                        <p class="text-sm text-gray-400 mb-2"><strong>Role:</strong> Strict Editor</p>
+                        <div class="bg-black/30 p-3 rounded text-xs font-mono text-red-300">
+                            > Input: Draft<br>
+                            > Criteria: Is tone salesy? Is data real?<br>
+                            > Decision: Approved OR Rejected.<br>
+                            > Output: JSON Status.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visualization: Quality Control -->
+            <div class="glass-panel p-6 rounded-xl shadow-2xl">
+                <h3 class="text-lg font-semibold text-gray-200 mb-4 font-display">Automated Quality Control</h3>
+                <div class="chart-container">
+                    <canvas id="qualityChart"></canvas>
+                </div>
+                <p class="text-xs text-center text-gray-500 mt-4">The "Judge" agent filters out low-quality drafts before humans see them.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 4: DATA SCHEMA -->
+    <section class="py-16 px-4 bg-brand-surface/30">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl font-display font-bold mb-8 text-white text-center">Database Schema (Google Sheets)</h2>
+            <p class="text-center text-gray-400 mb-12">Your sheet acts as the "State Manager" for the workflow.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Input Columns -->
+                <div class="col-span-1 md:col-span-2 bg-brand-surface p-6 rounded-lg border border-gray-700">
+                    <div class="text-brand-cyan font-bold mb-4 uppercase tracking-wider text-sm border-b border-gray-700 pb-2">Input Columns</div>
+                    <ul class="space-y-3">
+                        <li class="flex items-center text-gray-300">
+                            <span class="w-2 h-2 bg-brand-cyan rounded-full mr-3"></span>
+                            Lead_Name
+                        </li>
+                        <li class="flex items-center text-gray-300">
+                            <span class="w-2 h-2 bg-brand-cyan rounded-full mr-3"></span>
+                            LinkedIn_URL
+                        </li>
+                        <li class="flex items-center text-gray-300">
+                            <span class="w-2 h-2 bg-brand-cyan rounded-full mr-3"></span>
+                            Company_URL
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Output Columns -->
+                <div class="col-span-1 md:col-span-2 bg-brand-surface p-6 rounded-lg border border-gray-700">
+                    <div class="text-brand-accent font-bold mb-4 uppercase tracking-wider text-sm border-b border-gray-700 pb-2">Output / State Columns</div>
+                    <ul class="space-y-3">
+                        <li class="flex items-center text-gray-300">
+                            <span class="w-2 h-2 bg-brand-accent rounded-full mr-3"></span>
+                            Enriched_Data (JSON)
+                        </li>
+                        <li class="flex items-center text-gray-300">
+                            <span class="w-2 h-2 bg-brand-accent rounded-full mr-3"></span>
+                            Generated_Subject
+                        </li>
+                        <li class="flex items-center text-gray-300">
+                            <span class="w-2 h-2 bg-brand-accent rounded-full mr-3"></span>
+                            Review_Status
+                        </li>
+                        <li class="flex items-center text-gray-300">
+                            <span class="w-2 h-2 bg-brand-accent rounded-full mr-3"></span>
+                            Critique
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: PREREQUISITES -->
+    <section class="py-16 px-4">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-display font-bold mb-12 text-white text-center">Tech Stack Prerequisites</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex items-start p-4 bg-brand-surface rounded hover:bg-brand-surface/80 transition">
+                    <span class="text-2xl mr-4">⚡</span>
+                    <div>
+                        <h4 class="font-bold text-white">n8n Instance</h4>
+                        <p class="text-sm text-gray-400">Self-hosted or Cloud version to run the workflow.</p>
+                    </div>
+                </div>
+                <div class="flex items-start p-4 bg-brand-surface rounded hover:bg-brand-surface/80 transition">
+                    <span class="text-2xl mr-4">🧠</span>
+                    <div>
+                        <h4 class="font-bold text-white">Gemini API Key</h4>
+                        <p class="text-sm text-gray-400">Google Cloud Console API access for AI generation.</p>
+                    </div>
+                </div>
+                <div class="flex items-start p-4 bg-brand-surface rounded hover:bg-brand-surface/80 transition">
+                    <span class="text-2xl mr-4">🕷️</span>
+                    <div>
+                        <h4 class="font-bold text-white">Scraping Middleware</h4>
+                        <p class="text-sm text-gray-400">RapidAPI or Apify to bypass anti-bot protections.</p>
+                    </div>
+                </div>
+                <div class="flex items-start p-4 bg-brand-surface rounded hover:bg-brand-surface/80 transition">
+                    <span class="text-2xl mr-4">📊</span>
+                    <div>
+                        <h4 class="font-bold text-white">Google Sheets</h4>
+                        <p class="text-sm text-gray-400">Formatted sheet for input/output management.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-8 text-center border-t border-gray-800">
+        <p class="text-gray-500 text-sm">&copy; 2025 n8n Automation Guide. No SVG or Mermaid JS used.</p>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // --- UTILITY: Label Wrapping (16 Char Limit) ---
+        function wrapLabel(str, maxChars) {
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if (currentLine.length + 1 + words[i].length <= maxChars) {
+                    currentLine += ' ' + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // --- GLOBAL CHART OPTIONS ---
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.font.family = 'Inter';
+        
+        const baseOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { color: '#cbd5e1' }
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                    titleColor: '#f1f5f9',
+                    bodyColor: '#cbd5e1',
+                    borderColor: 'rgba(59, 130, 246, 0.5)',
+                    borderWidth: 1,
+                    padding: 12,
+                    callbacks: {
+                        // MANDATORY: Handle array labels for tooltip titles
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                                return label.join(' ');
+                            } else {
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        // --- CHART 1: Throughput Comparison (Bar Chart) ---
+        // Goal: Compare
+        const ctxThroughput = document.getElementById('throughputChart').getContext('2d');
+        const throughputData = {
+            labels: [
+                wrapLabel('Manual Research & Writing', 16), 
+                wrapLabel('n8n + AI Automation', 16)
+            ],
+            datasets: [{
+                label: 'Emails Processed Per Day',
+                data: [30, 500],
+                backgroundColor: [
+                    'rgba(59, 130, 246, 0.5)', // Blue
+                    'rgba(245, 158, 11, 0.8)'  // Amber
+                ],
+                borderColor: [
+                    '#3B82F6',
+                    '#F59E0B'
+                ],
+                borderWidth: 2,
+                borderRadius: 4
+            }]
+        };
+
+        new Chart(ctxThroughput, {
+            type: 'bar',
+            data: throughputData,
+            options: {
+                ...baseOptions,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: 'rgba(255,255,255,0.05)' },
+                        ticks: { color: '#94a3b8' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#94a3b8' }
+                    }
+                }
+            }
+        });
+
+        // --- CHART 2: Quality Control (Donut Chart) ---
+        // Goal: Inform (Simulated pass/fail rates)
+        const ctxQuality = document.getElementById('qualityChart').getContext('2d');
+        const qualityData = {
+            labels: [
+                wrapLabel('Approved by Judge Agent', 16), 
+                wrapLabel('Rejected (Needs Review)', 16)
+            ],
+            datasets: [{
+                data: [85, 15],
+                backgroundColor: [
+                    '#06B6D4', // Cyan
+                    '#EF4444'  // Red
+                ],
+                borderWidth: 0,
+                hoverOffset: 10
+            }]
+        };
+
+        new Chart(ctxQuality, {
+            type: 'doughnut',
+            data: qualityData,
+            options: {
+                ...baseOptions,
+                cutout: '70%',
+                plugins: {
+                    ...baseOptions.plugins,
+                    legend: {
+                        position: 'right',
+                        labels: { color: '#cbd5e1' }
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
